@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_date": "2026-11-22",
+  "source_date": "2026-12-04",
   "files": [
     {
       "path": ".claude/skills/independent-review/SKILL.md",
@@ -35,12 +35,12 @@
     {
       "path": ".claude/skills/independent-review/scripts/tier_check.py",
       "kind": "tree",
-      "sha256": "267b8132c4bf04df49fdf7e0798f62d714cc6dd26807ccf5a1fff29d0607c1af"
+      "sha256": "0904dd97136daa0dcb477d5567a0d2782a385856360e78c6a706b81be5e05ec7"
     },
     {
       "path": ".claude/skills/pre-pr-check/SKILL.md",
       "kind": "tree",
-      "sha256": "572c1426dc4885b94ac1de0aff1e0c3026407ef3eb6eec14734212cfba887635"
+      "sha256": "f04a77cddf7e081aeba07949668702ba985780a30520d3cbcd43f9bc88ac8d59"
     },
     {
       "path": "CLAUDE.md",
@@ -65,7 +65,7 @@
     {
       "path": "STANDARD.md",
       "kind": "copy",
-      "sha256": "8d920abb3830ebe32e0db1faee496b7bb889700cb831c14a359ad2bcad7fd833"
+      "sha256": "4c608c4d4b679793a9e1c2b24a6cf85c2fbf926e722b3ba90434a7db3c8a9e04"
     },
     {
       "path": "builds/00-example/BUILD.md",

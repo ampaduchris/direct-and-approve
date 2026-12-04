@@ -64,9 +64,9 @@ The last commit of the pull request adds one row to the repository's build log: 
 
 ## 8. The owner's merge comment
 
-The method asks the owner to write a comment on each pull request naming what was checked, then merge (control R8). On this pull request there is none. The record saved on 2026-11-22 holds 0 comments, 0 reviews and 0 review comments. See [the conversation of pull request 7](https://github.com/ampaduchris/inkproof/pull/7).
+The method does not ask for a comment. The merge is the approval (control R8). On this pull request there is none. The record saved on 2026-11-22 holds 0 comments, 0 reviews and 0 review comments. See [the conversation of pull request 7](https://github.com/ampaduchris/inkproof/pull/7).
 
-This is a gap between the method as written and the method as practised. It is stated here, not repaired. A comment written now would not be a contemporary record, so none is shown.
+Until 4 December 2026 the method asked the owner to write a comment on each pull request naming what was checked. The owner did not do that here, and has dropped the rule.
 
 ## 9. The time from opening to merge
 

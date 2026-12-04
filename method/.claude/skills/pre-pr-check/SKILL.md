@@ -49,6 +49,16 @@ uv run python $K/req_run.py --spec docs/spec.md
 
 No touched MUST may carry a flag. A flag on a MUST from an earlier session is not yours to fix here: list it under "Not verified" and tell the owner in the report.
 
+In a TypeScript repository `req_run.py` does not apply (it needs pytest). Run instead, and paste each last line:
+
+```bash
+npm run trace
+npx vitest run --reporter=dot > /tmp/unit.txt 2>&1; grep -E "Tests .* passed|failed" /tmp/unit.txt
+npx playwright test --reporter=line > /tmp/e2e.txt 2>&1; tail -3 /tmp/e2e.txt
+```
+
+`npm run trace` must list every touched MUST with at least one test, and both suites must pass. This is the step, not a manual stand-in for it: say "trace by `npm run trace`" in the body, not "run by hand".
+
 **4. Break the code behind each touched MUST and watch its test fail.**
 
 ```bash
@@ -68,7 +78,9 @@ The tool empties the function, makes it raise, and inverts its logic, runs the t
 
 Commit the stronger test and run the probe again. If you cannot make it fail in the time left, the V4 row for that requirement is NOT VERIFIED and the probe output goes in the list.
 
-Where the code behind a MUST is not a Python function (a workflow file, a configuration value, TypeScript, a document), do the same by hand: delete or invert the line, run the check that should catch it, paste the red line, then `git checkout -- <file>`.
+In a TypeScript repository `mutate_check.py` does not apply. Make the three probes by hand on the function: body replaced with `throw new Error("mutation probe")`, body returning nothing, comparisons inverted; run its test each time, paste the red line, then `git checkout -- <file>` and check `git status --porcelain` is unchanged. For a wider sweep, `npm run mutate` runs Stryker where the repository has it.
+
+Where the code behind a MUST is not a Python function (a workflow file, a configuration value, a document), do the same by hand: delete or invert the line, run the check that should catch it, paste the red line, then `git checkout -- <file>`.
 
 In a test-first session the red CI run already shows the tests fail with no implementation. Link it, and still run the probe: `flip` tests something the red run does not.
 

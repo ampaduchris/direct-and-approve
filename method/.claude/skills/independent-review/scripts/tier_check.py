@@ -168,7 +168,8 @@ def main() -> int:
                 warnings.append(f"{tier}: PASS-WITH-SKIPS ({SOFT.search(evidence).group(0)}); name each one under Not verified")
             if args.rerun:
                 whole = re.fullmatch(r"`([^`]+)`", command.strip())
-                cmds = [whole.group(1)] if whole else []
+                # A pipe in a markdown table cell is written `\|`; the shell needs a bare `|`.
+                cmds = [whole.group(1).replace("\\|", "|")] if whole else []
                 if not cmds:
                     print(f"   rerun {tier}: no single command in backticks, nothing rerun")
                 for c in cmds:
@@ -178,11 +179,15 @@ def main() -> int:
                     print(f"   rerun {tier}: `{c}` -> exit {proc.returncode}: {last}")
                     if proc.returncode != 0:
                         notes.append("RERUN-FAILED")
-                    claimed, now = PASSED.search(evidence), PASSED.search(last)
-                    if claimed and now and claimed.group(1) != now.group(1):
-                        notes.append(f"EVIDENCE-MISMATCH(claimed {claimed.group(1)} passed, now {now.group(1)})")
+                    # Search the whole output: Vitest prints its count above a Duration line.
+                    # Evidence may name several counts (unit and browser); one must match.
+                    claimed = list(dict.fromkeys(PASSED.findall(evidence)))
+                    now = list(dict.fromkeys(PASSED.findall("\n".join(out_lines))))
+                    looked = ", ".join(f"{n} passed" for n in claimed)
+                    if claimed and now and not set(claimed) & set(now):
+                        notes.append(f"EVIDENCE-MISMATCH(claimed {looked}; output has {', '.join(n + ' passed' for n in now)})")
                     elif claimed and not now and proc.returncode == 0:
-                        warnings.append(f"{tier}: pass count claimed but not found in rerun output")
+                        warnings.append(f"{tier}: pass count claimed ({looked}) but no 'N passed' anywhere in rerun output")
         print(f"{tier:<3} {result:<12} {' '.join(dict.fromkeys(notes)) or 'ok'}")
         errors.extend(f"{tier}: {n}" for n in dict.fromkeys(notes))
 
