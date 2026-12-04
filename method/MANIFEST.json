@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_date": "2026-11-22",
+  "source_date": "2026-12-04",
   "files": [
     {
       "path": ".claude/skills/independent-review/SKILL.md",
@@ -35,12 +35,12 @@
     {
       "path": ".claude/skills/independent-review/scripts/tier_check.py",
       "kind": "tree",
-      "sha256": "267b8132c4bf04df49fdf7e0798f62d714cc6dd26807ccf5a1fff29d0607c1af"
+      "sha256": "0904dd97136daa0dcb477d5567a0d2782a385856360e78c6a706b81be5e05ec7"
     },
     {
       "path": ".claude/skills/pre-pr-check/SKILL.md",
       "kind": "tree",
-      "sha256": "572c1426dc4885b94ac1de0aff1e0c3026407ef3eb6eec14734212cfba887635"
+      "sha256": "f04a77cddf7e081aeba07949668702ba985780a30520d3cbcd43f9bc88ac8d59"
     },
     {
       "path": "CLAUDE.md",
@@ -65,7 +65,7 @@
     {
       "path": "STANDARD.md",
       "kind": "copy",
-      "sha256": "8d920abb3830ebe32e0db1faee496b7bb889700cb831c14a359ad2bcad7fd833"
+      "sha256": "4c608c4d4b679793a9e1c2b24a6cf85c2fbf926e722b3ba90434a7db3c8a9e04"
     },
     {
       "path": "builds/00-example/BUILD.md",
@@ -85,12 +85,12 @@
     {
       "path": "calibration/_answers/EXPECTED.md",
       "kind": "tree",
-      "sha256": "e0193768f21c40dc0788ec37f3c98b8ec3704f32004b340a2fda162a85742ea4"
+      "sha256": "0ee5f63a6b0f33c5ee7be35f4682885aa72f7e59c56273b77b96b28a7672e327"
     },
     {
       "path": "calibration/_answers/PROOF.txt",
       "kind": "tree",
-      "sha256": "ed743f2200e885af1f8aeb21c291a53f8e73c65130301d5b58baeaa9bca98ea8"
+      "sha256": "5b569deaff3a378d1550c2970ceaf427fcbe5d2689239fba03f3aa0dbb3f9f80"
     },
     {
       "path": "calibration/_answers/README.md",
@@ -100,7 +100,7 @@
     {
       "path": "calibration/_answers/prove.py",
       "kind": "tree",
-      "sha256": "6b3e491df9904ba3ee3cc27417d0d815199eca6614a705d7d5af5f9ff53d0697"
+      "sha256": "4695b1215654cce1f0926276c4f1c052fbdaa2227c9cc118657b861fee37c97b"
     },
     {
       "path": "calibration/ex01/PR-BODY.md",

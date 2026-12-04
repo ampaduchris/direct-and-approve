@@ -29,7 +29,7 @@ Clone the repository, then `uv sync --locked`. The scripts use the Python standa
 - `python3 scripts/routing.py <BUILD-LOG.md> [--json]` counts sessions by model and effort, minutes and items not verified. Exit 1 on a malformed row.
 - `python3 scripts/boundary.py` fails if a private path or pattern is in the tree.
 
-To start your own: [`method/SETUP.md`](method/SETUP.md). The source date of `method/` is 2026-11-22, read from `method/MANIFEST.json`. The numbers in [`docs/model-routing.md`](docs/model-routing.md) come from 12 sessions of one repository.
+To start your own: [`method/SETUP.md`](method/SETUP.md). The source date of `method/` is 2026-12-04, read from `method/MANIFEST.json`. The numbers in [`docs/model-routing.md`](docs/model-routing.md) come from 12 sessions of one repository.
 
 ## How the claim is proved
 

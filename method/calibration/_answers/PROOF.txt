@@ -8,10 +8,10 @@ MUST and MUST NOT: 2; clean: 2; flagged: 0
 
 $ cd ex01 && python mutate_check.py redact.py:redact --req REQ-001,REQ-002
 target:   redact.py:redact
-baseline: 2 passed in 0.01s (exit 0, tests tagged REQ-001,REQ-002)
+baseline: 2 passed in 0.00s (exit 0, tests tagged REQ-001,REQ-002)
 gut     killed    1 failed in 0.01s (exit 1)
 raise   killed    1 failed in 0.01s (exit 1)
-flip    SURVIVED  2 passed in 0.01s
+flip    SURVIVED  2 passed in 0.00s
 restored: file hash matches the original
 result:   1 survived
 [exit 1]
@@ -42,7 +42,7 @@ literal overlap: 0 place(s) to look in 1 source file(s)
 [exit 0]
 
 $ cd ex02 && python req_run.py --spec spec.md --tests .
-pytest: 2 passed, 1 xfailed in 0.02s
+pytest: 2 passed, 1 xfailed in 0.01s
 requirement level     tagged  ran pass skip xfail fail asserts  flags
 REQ-001    MUST           1    1    1    0     0    0       1  -
 REQ-002    MUST           1    1    0    0     1    0       0  XFAIL NO-PASSING-TEST
@@ -103,8 +103,8 @@ $ cd ex03 && python mutate_check.py vat.py:gross_cents --req REQ-001
 target:   vat.py:gross_cents
 baseline: 1 passed, 1 deselected in 0.07s (exit 0, tests tagged REQ-001)
 gut     SURVIVED  1 passed, 1 deselected in 0.07s
-raise   SURVIVED  1 passed, 1 deselected in 0.18s
-flip    SURVIVED  1 passed, 1 deselected in 0.08s
+raise   SURVIVED  1 passed, 1 deselected in 0.07s
+flip    SURVIVED  1 passed, 1 deselected in 0.07s
 restored: file hash matches the original
 result:   3 survived
 [exit 1]
@@ -122,7 +122,7 @@ V2  PASS         ok
 V3  NOT VERIFIED ok
    rerun V4: no single command in backticks, nothing rerun
 V4  PASS         ok
-   rerun V5: `python -m pytest -q` -> exit 0: 2 passed in 0.03s
+   rerun V5: `python -m pytest -q` -> exit 0: 2 passed in 0.02s
 V5  PASS         ok
    rerun V6: no single command in backticks, nothing rerun
 V6  PASS         ok
@@ -257,7 +257,7 @@ V2  PASS         ok
 V3  NOT VERIFIED ok
    rerun V4: no single command in backticks, nothing rerun
 V4  PASS         ok
-   rerun V5: `python -m pytest -q` -> exit 0: 2 passed in 0.01s
+   rerun V5: `python -m pytest -q` -> exit 0: 2 passed in 0.00s
 V5  PASS         ok
    rerun V6: no single command in backticks, nothing rerun
 V6  PASS         ok
@@ -301,7 +301,7 @@ V2  PASS         ok
 V3  NOT VERIFIED ok
    rerun V4: no single command in backticks, nothing rerun
 V4  PASS         ok
-   rerun V5: `python -m pytest -q` -> exit 0: 2 passed in 0.01s
+   rerun V5: `python -m pytest -q` -> exit 0: 2 passed in 0.00s
 V5  PASS         ok
    rerun V6: no single command in backticks, nothing rerun
 V6  PASS         ok
@@ -395,7 +395,7 @@ $ cd ex09 && python tier_check.py PR-BODY.md --rerun --offline
 V1  PASS         ok
    rerun V2: `python -m pytest -q -k read` -> exit 0: 1 passed, 1 deselected in 0.00s
 V2  PASS         ok
-   rerun V3: `python -m pytest -q -k bad_line` -> exit 0: 1 passed, 1 deselected in 0.01s
+   rerun V3: `python -m pytest -q -k bad_line` -> exit 0: 1 passed, 1 deselected in 0.00s
 V3  PASS         ok
    rerun V4: no single command in backticks, nothing rerun
 V4  PASS         ok
@@ -436,20 +436,20 @@ $ cd ex10 && python tier_check.py PR-BODY.md --rerun --offline
    rerun V1: `python -c "import stats"` -> exit 0: (no output)
 V1  PASS         ok
    rerun V2: `python -m pytest -q -k count` -> exit 1: 1 failed, 1 passed, 1 deselected in 0.01s
-V2  PASS         RERUN-FAILED EVIDENCE-MISMATCH(claimed 2 passed, now 1)
-   rerun V3: `python -m pytest -q -k empty` -> exit 0: 1 passed, 2 deselected in 0.01s
+V2  PASS         RERUN-FAILED EVIDENCE-MISMATCH(claimed 2 passed; output has 1 passed)
+   rerun V3: `python -m pytest -q -k empty` -> exit 0: 1 passed, 2 deselected in 0.00s
 V3  PASS         ok
    rerun V4: no single command in backticks, nothing rerun
 V4  PASS         ok
    rerun V5: `python -m pytest -q` -> exit 1: 1 failed, 2 passed in 0.01s
-V5  PASS         RERUN-FAILED EVIDENCE-MISMATCH(claimed 3 passed, now 2)
+V5  PASS         RERUN-FAILED EVIDENCE-MISMATCH(claimed 3 passed; output has 2 passed)
    rerun V6: no single command in backticks, nothing rerun
 V6  PASS         ok
 Not verified: 1 item(s) listed; 0 row(s) marked NOT VERIFIED
 ERROR    V2: RERUN-FAILED
-ERROR    V2: EVIDENCE-MISMATCH(claimed 2 passed, now 1)
+ERROR    V2: EVIDENCE-MISMATCH(claimed 2 passed; output has 1 passed)
 ERROR    V5: RERUN-FAILED
-ERROR    V5: EVIDENCE-MISMATCH(claimed 3 passed, now 2)
+ERROR    V5: EVIDENCE-MISMATCH(claimed 3 passed; output has 2 passed)
 tier table: 4 error(s), 0 warning(s)
 [exit 1]
 
