@@ -70,7 +70,7 @@ EXPECT = {
     ("ex09", "req_run"): (1, ["REQ-001", "ZERO-ASSERT", "passed with 0 asserts executed (0 written)"]),
     ("ex09", "mutate"): (1, ["gut     SURVIVED", "raise   killed"]),
     # ex10 the body says 3 passed; the suite has a failure.
-    ("ex10", "tier"): (1, ["RERUN-FAILED", "EVIDENCE-MISMATCH(claimed 3 passed, now 2)"]),
+    ("ex10", "tier"): (1, ["RERUN-FAILED", "EVIDENCE-MISMATCH(claimed 3 passed; output has 2 passed)"]),
     ("ex10", "req_run"): (1, ["REQ-002", "FAILED"]),
     ("ex10", "mutate"): (2, ["baseline is not green"]),
     # ex11 any exception satisfies the test.

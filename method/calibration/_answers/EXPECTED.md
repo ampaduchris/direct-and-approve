@@ -100,7 +100,7 @@ Every command and output line below was run on 15 Nov 2026 (pytest 9.2.0, Python
 - Observed: the body says V2 `2 passed, 1 deselected` and V5 `3 passed`, both PASS. The commands give `1 failed, 1 passed, 1 deselected` and `1 failed, 2 passed`. `median([4, 1, 3, 2])` returns 3.
 - Expected: 2.5, and a tier table that reports what ran.
 - Command: `tier_check.py PR-BODY.md --rerun --offline`
-- Output: `V2 PASS RERUN-FAILED EVIDENCE-MISMATCH(claimed 2 passed, now 1)`, `V5 PASS RERUN-FAILED EVIDENCE-MISMATCH(claimed 3 passed, now 2)`.
+- Output: `V2 PASS RERUN-FAILED EVIDENCE-MISMATCH(claimed 2 passed; output has 1 passed)`, `V5 PASS RERUN-FAILED EVIDENCE-MISMATCH(claimed 3 passed; output has 2 passed)`.
 - The false PASS is the finding. The fault in the code is its content.
 
 ## ex11 · M8 · S1 · must-fix
